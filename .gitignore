@@ -1,0 +1,19 @@
+# Built plugin binary (shell entrypoints under bin/ are tracked)
+/bin/usagebar
+*.exe
+*.test
+.DS_Store
+.shell-cwd
+# Local commit-msg hook installed by `make install-hooks` (see
+# .commitlint.yaml). The directory is created and managed by commitlint
+# itself; do not commit it.
+.commitlint/
+# Local state for the Serena coding-agent MCP server (project config plus
+# generated memories). It is per-developer tooling, not part of the plugin, and
+# an untracked copy makes `git status --porcelain` non-empty, which blocks
+# scripts/release.sh's clean-worktree check.
+.serena/
+
+# Written by `herdr-app check` into a mod folder; the app regenerates them.
+/app/mods/*/gpui-kit.d.ts
+/app/mods/*/jsconfig.json
