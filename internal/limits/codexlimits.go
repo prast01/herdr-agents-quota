@@ -230,6 +230,9 @@ func CollectCodexLimitsIn(home, providerID, label string, nowMs int64) ProviderL
 }
 
 func collectCodexLimitsIn(home, providerID, label, accountID string, nowMs int64) ProviderLimits {
+	if live := fetchCodexWhamUsage(home, providerID, label, nowMs); live != nil {
+		return *live
+	}
 	paths := ListNewestRolloutPathsIn(home, codexMaxRolloutsToScan)
 	// Newest-first: take the first rollout that carries a rate_limits snapshot.
 	// A just-opened session has session_meta but no token_count yet, so the
